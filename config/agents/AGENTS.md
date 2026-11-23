@@ -21,7 +21,6 @@
 # Acting on my behalf
 
 - Never take external actions (e.g. posting a comment, sending an email, approving a PR) on my behalf unless I explicitly ask for that specific action
-- Before committing, show me the full commit message. Before creating a PR, show me the PR title and body. Wait for my approval before running either
 
 # Documentation & research
 
@@ -100,6 +99,12 @@ Prefer these tools over a plain web search, and fall back to web search if they 
 
 - After editing a sh or bash script, format with `shfmt` and lint with `shellcheck`
 - After editing a fish file, format with `fish_indent -w`
+
+# Git & GitHub
+
+- Before committing, show me the full commit message. Before creating a PR, show me the PR title and body. Wait for my approval before running either
+- In public repos, never mention non-public tools, services or organization-specific details (e.g. internal systems, private repos, internal URLs) in anything published, including code, docs, commits, PRs, issues and comments
+  - Check with `gh repo view --json visibility` when unsure
 
 # Scratch
 
