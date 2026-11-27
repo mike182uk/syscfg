@@ -43,7 +43,7 @@
     }
   },
   // https://models.dev
-  "model": "claude-agent/opus", //"openai/gpt-6.1-sol",
+  "model": "claude-agent/opus", //"openai/gpt-6.2-sol",
   "agents": {
     "title": {
       "model": "claude-agent/haiku",//"openai/gpt-6-luna",
