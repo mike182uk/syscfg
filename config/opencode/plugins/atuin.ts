@@ -1,4 +1,4 @@
-// From https://github.com/atuinsh/atuin/blob/v18.24.5/crates/atuin-common/res/harnesstools/opencode/atuin.v2.ts
+// From https://github.com/atuinsh/atuin/blob/v18.25.1/crates/atuin-common/res/harnesstools/opencode/atuin.v2.ts
 // Local change: set PWD when spawning atuin, which reads the directory from PWD rather than the process cwd
 // (the same bug https://github.com/atuinsh/atuin/pull/4318 fixes for PowerShell).
 // Replace with `atuin hook install opencode` once the released template sets PWD.
@@ -6,6 +6,9 @@
 import { spawn } from "node:child_process";
 
 const ATUIN_AUTHOR = "opencode";
+// Upstream's installer replaces this with atuin's absolute path. This copy is not installed that way,
+// so it relies on atuin being on PATH.
+const ATUIN = "atuin";
 const ATUIN_TIMEOUT_MS = 10_000;
 
 const SHELL_TOOL = "shell";
@@ -73,7 +76,7 @@ function atuin(args: string[], cwd: string): Promise<AtuinResult> {
 	return new Promise((resolve) => {
 		let child: ReturnType<typeof spawn>;
 		try {
-			child = spawn("atuin", args, {
+			child = spawn(ATUIN, args, {
 				cwd,
 				env: { ...process.env, PWD: cwd },
 				stdio: ["ignore", "pipe", "ignore"],
