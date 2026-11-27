@@ -100,6 +100,10 @@
     { "action": "external_directory", "resource": "/private/var/folders/*", "effect": "allow" },
     { "action": "external_directory", "resource": "/run/user/*", "effect": "allow" }
   ],
+  "policies": [
+    // Hide the signed-out free tier (signed-in Console accounts are opencode#<account> and unaffected)
+    { "action": "integration.use", "resource": "opencode", "effect": "deny" }
+  ],
   "plugins": [
     // https://github.com/backnotprop/plannotator
     "@plannotator/opencode@{file:~/.plannotator/installed-version}"

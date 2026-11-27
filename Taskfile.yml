@@ -315,9 +315,11 @@ tasks:
           fi
         }
 
+        {{if eq OS "darwin"}}
         mcp_add browse -- browse mcp
         mcp_add chrome-devtools -- npx -y chrome-devtools-mcp@latest
         mcp_add cua-driver -- cua-driver mcp
+        {{end}}
 
         claude mcp remove --scope user executor >/dev/null 2>&1 || true
         claude mcp add-json --scope user executor "{\"type\":\"http\",\"url\":\"${EXECUTOR_URL}\",\"headersHelper\":\"{{.HOME}}/.claude/executor-headers.sh\"}"
@@ -384,6 +386,23 @@ tasks:
           SOURCE: '{{.USER_WORKING_DIR}}/config/ghostty/themes'
           TARGET: '{{.HOME}}/.config/ghostty/themes'
 
+  herdr-app:
+    desc: Setup Herdr app config
+    platforms:
+      - darwin
+    preconditions:
+      - command -v herdr-app
+    cmds:
+      - mkdir -p {{.HOME}}/.config/herdr-app/layouts
+      - for: [keys.json, settings.json, layouts/mike.json]
+        task: create-symlink-safe
+        vars:
+          SOURCE: '{{.USER_WORKING_DIR}}/config/herdr-app/{{.ITEM}}'
+          TARGET: '{{.HOME}}/.config/herdr-app/{{.ITEM}}'
+      # herdr only reloads a linked file when the link itself changes
+      - for: [keys.json, settings.json, layouts/mike.json]
+        cmd: ln -sfh "{{.USER_WORKING_DIR}}/config/herdr-app/{{.ITEM}}" "{{.HOME}}/.config/herdr-app/{{.ITEM}}"
+
   herdr-tui:
     desc: Setup Herdr TUI config
     preconditions:
@@ -403,23 +422,6 @@ tasks:
         herdr integration install claude
         mv "$settings.bak" "$settings"
       - herdr integration install codex
-
-  herdr-app:
-    desc: Setup Herdr app config
-    platforms:
-      - darwin
-    preconditions:
-      - command -v herdr-app
-    cmds:
-      - mkdir -p {{.HOME}}/.config/herdr-app/layouts
-      - for: [keys.json, settings.json, layouts/mike.json]
-        task: create-symlink-safe
-        vars:
-          SOURCE: '{{.USER_WORKING_DIR}}/config/herdr-app/{{.ITEM}}'
-          TARGET: '{{.HOME}}/.config/herdr-app/{{.ITEM}}'
-      # herdr only reloads a linked file when the link itself changes
-      - for: [keys.json, settings.json, layouts/mike.json]
-        cmd: ln -sfh "{{.USER_WORKING_DIR}}/config/herdr-app/{{.ITEM}}" "{{.HOME}}/.config/herdr-app/{{.ITEM}}"
 
   git:
     desc: Setup Git config
@@ -614,9 +616,12 @@ tasks:
           SOURCE: '{{.USER_WORKING_DIR}}/config/rex/init.lua'
           TARGET: '{{.HOME}}/.config/rex/init.lua'
       - '[ -f {{.HOME}}/.config/rex/local.lua ] || touch {{.HOME}}/.config/rex/local.lua'
-      - ln -sfh "{{.HOME}}/.config/rex/local.lua" "{{.USER_WORKING_DIR}}/config/rex/local.lua"
+      - task: create-symlink-safe
+        vars:
+          SOURCE: '{{.HOME}}/.config/rex/local.lua'
+          TARGET: '{{.USER_WORKING_DIR}}/config/rex/local.lua'
       - rex config reload
-      - rex skill setup
+      - rex skill setup --session-naming
       - mkdir -p {{.HOME}}/.config/fish/completions
       - rex completion fish > {{.HOME}}/.config/fish/completions/rex.fish
 

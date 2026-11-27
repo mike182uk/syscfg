@@ -109,9 +109,9 @@ task macos
 ```
 
 4. Open 1Password (installed by `task brew-install`), sign in, and:
-   - enable the SSH agent (`Settings` > `Developer` > `SSH Agent`)
-   - mount the 1Password Environment at `~/.syscfg/.env`
-   - copy your SSH key's public key into `GIT_SIGNING_KEY` in `.env.local`
+   - Enable the SSH agent (`Settings` > `Developer` > `SSH Agent`)
+   - Mount the 1Password Environment at `~/.syscfg/.env`
+   - Copy your SSH key's public key into `GIT_SIGNING_KEY` in `.env.local`
 
 5. Run the remaining tasks:
 
