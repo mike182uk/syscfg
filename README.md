@@ -65,16 +65,13 @@ cd ~/.syscfg && cp .env.local.example .env.local
 - `GIT_EMAIL` - Email for Git user
 - `GIT_SIGNING_KEY` - Public SSH key from 1Password used to sign commits (macOS only, added in step 4 of the macOS run order - Linux signs with `~/.ssh/id_ed25519`)
 - `ATUIN_SYNC_ADDRESS` - Atuin sync server URL
-- `EXECUTOR_URL` - Executor URL
+- `EXECUTOR_URL` - Executor MCP URL
 
 Secrets go in `.env`, using the variables in `.env.example`. On macOS, it is mounted from a [1Password Environment](https://developer.1password.com/docs/environments/local-env-file/) at `~/.syscfg/.env` in step 4 of the macOS run order. On Linux, create it as a regular file and restrict it to your user:
 
 ```sh
 cp .env.example .env && chmod 600 .env
 ```
-
-- `EXECUTOR_TOKEN_CC` - Executor API key (Claude Code)
-- `EXECUTOR_TOKEN_OC` - Executor API key (OpenCode)
 
 Run `task` to see available tasks:
 

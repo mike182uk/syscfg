@@ -265,8 +265,6 @@ tasks:
       - command -v curl
       - sh: test -n "{{.EXECUTOR_URL}}"
         msg: EXECUTOR_URL must be set in .env.local
-      - sh: test -x "{{.HOME}}/.local/bin/syscfg-env"
-        msg: syscfg-env not found - run the bin task first
     cmds:
       - mkdir -p {{.HOME}}/.claude/themes
       # Settings
@@ -279,11 +277,6 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/claude/scripts/statusline.sh'
           TARGET: '{{.HOME}}/.claude/statusline.sh'
-      # Executor MCP auth headers
-      - task: create-symlink-safe
-        vars:
-          SOURCE: '{{.USER_WORKING_DIR}}/config/claude/scripts/executor-headers.sh'
-          TARGET: '{{.HOME}}/.claude/executor-headers.sh'
       # Theme
       - for: { var: THEMES }
         task: create-symlink-safe
@@ -322,7 +315,7 @@ tasks:
         {{end}}
 
         claude mcp remove --scope user executor >/dev/null 2>&1 || true
-        claude mcp add-json --scope user executor "{\"type\":\"http\",\"url\":\"${EXECUTOR_URL}\",\"headersHelper\":\"{{.HOME}}/.claude/executor-headers.sh\"}"
+        claude mcp add --scope user --transport http executor "${EXECUTOR_URL}"
 
   dev-dirs:
     desc: Setup developer directory structure (DEV_DIR)
@@ -512,19 +505,12 @@ tasks:
     vars:
       COMMAND_FILES:
         sh: ls {{.USER_WORKING_DIR}}/config/opencode/commands/*.md 2>/dev/null || true
-    preconditions:
-      - sh: test -x "{{.HOME}}/.local/bin/syscfg-env"
-        msg: syscfg-env not found - run the bin task first
     cmds:
       - mkdir -p {{.HOME}}/.config/opencode/commands {{.HOME}}/.config/opencode/themes {{.HOME}}/.config/opencode/plugins
       - task: create-symlink-safe
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/opencode.jsonc'
           TARGET: '{{.HOME}}/.config/opencode/opencode.jsonc'
-      - task: create-symlink-safe
-        vars:
-          SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/plugins/executor-headers.ts'
-          TARGET: '{{.HOME}}/.config/opencode/plugins/executor-headers.ts'
       - mkdir -p {{.HOME}}/.config/opencode/plugins/program-status
       - task: create-symlink-safe
         vars:

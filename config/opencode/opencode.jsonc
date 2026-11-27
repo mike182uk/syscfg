@@ -33,11 +33,9 @@
         "disabled": true
       },
       // https://executor.sh/docs
-      // Auth is handled by plugins/executor-headers.ts
       "executor": {
         "type": "remote",
         "url": "{env:EXECUTOR_URL}",
-        "oauth": false,
         "codemode": false // Executor is already a code-mode server
       }
     }
