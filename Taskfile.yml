@@ -174,8 +174,7 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/plugins/atuin.ts'
           TARGET: '{{.HOME}}/.config/opencode/plugins/atuin.ts'
-      - '{{.NO_EMPTY_ATUIN}} atuin hook install claude-code'
-      - '{{.NO_EMPTY_ATUIN}} atuin hook install codex'
+      - '{{.NO_EMPTY_ATUIN}} atuin setup --only --agent-history --agents claude-code --agents codex'
 
   bat:
     desc: Setup bat config
