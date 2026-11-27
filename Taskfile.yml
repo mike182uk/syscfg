@@ -544,62 +544,34 @@ tasks:
           SOURCE: '{{.ITEM}}'
           TARGET: '{{.HOME}}/.config/opencode/commands/{{base .ITEM}}'
 
-  # https://plannotator.ai/install.sh
   plannotator:
-    desc: Install Plannotator CLI and configure for OpenCode
-    env:
-      DISABLE_TELEMETRY: 1
+    desc: Configure Plannotator for OpenCode
     vars:
-      INSTALL_DIR: '{{.HOME}}/.local/bin'
       REPO: backnotprop/plannotator
       COMMANDS_DIR: '{{.HOME}}/.config/opencode/commands'
-      TAG:
-        sh: gh release view --repo backnotprop/plannotator --json tagName -q .tagName 2>/dev/null || true
-      # Release assets use x64/arm64 (not Go's amd64) in the arch token
-      ARCH_TOKEN:
-        sh: 'case "{{ARCH}}" in amd64) echo x64;; *) echo "{{ARCH}}";; esac'
-      BINARY_URL: 'https://github.com/backnotprop/plannotator/releases/download/{{.TAG}}/plannotator-{{OS}}-{{.ARCH_TOKEN}}'
+      VERSION:
+        sh: mise exec -- plannotator --version 2>/dev/null | cut -d' ' -f2
+      TAG: 'v{{.VERSION}}'
     preconditions:
+      - mise which plannotator
       - command -v curl
-      - command -v sha256sum || command -v shasum
       - command -v gh
       - sh: gh auth status >/dev/null 2>&1
         msg: Run `gh auth login` first
     cmds:
-      - mkdir -p {{.INSTALL_DIR}}
-      # Download CLI binary and verify checksum
-      - curl -fsSL -o /tmp/plannotator "{{.BINARY_URL}}"
-      - |
-        if command -v sha256sum >/dev/null; then
-          ACTUAL=$(sha256sum /tmp/plannotator | cut -d' ' -f1)
-        else
-          ACTUAL=$(shasum -a 256 /tmp/plannotator | cut -d' ' -f1)
-        fi
-        EXPECTED=$(curl -fsSL "{{.BINARY_URL}}.sha256" | cut -d' ' -f1)
-        [ "$ACTUAL" = "$EXPECTED" ] || { echo "Checksum verification failed!" >&2; exit 1; }
-      # Verify SLSA build provenance
-      - gh attestation verify /tmp/plannotator --repo {{.REPO}} --source-ref "refs/tags/{{.TAG}}" --signer-workflow "{{.REPO}}/.github/workflows/release.yml"
-      - rm -f {{.INSTALL_DIR}}/plannotator
-      - mv /tmp/plannotator {{.INSTALL_DIR}}/plannotator
-      - chmod +x {{.INSTALL_DIR}}/plannotator
-      - '{{.INSTALL_DIR}}/plannotator install-runtime agent-terminal || echo "Skipped agent terminal runtime install"'
-      # Download OpenCode slash commands from the release tag
       - mkdir -p {{.COMMANDS_DIR}}
       - |
         NAMES=$(gh api "repos/{{.REPO}}/contents/apps/opencode-plugin/commands?ref={{.TAG}}" -q '.[].name') || exit 1
         for name in $NAMES; do
           curl -fsSL -o "{{.COMMANDS_DIR}}/$name" "https://raw.githubusercontent.com/{{.REPO}}/{{.TAG}}/apps/opencode-plugin/commands/$name" || exit 1
         done
-      # Clear cached plugin and jiti cache to force fresh download
-      - rm -rf {{.HOME}}/.cache/opencode/node_modules/@plannotator {{.HOME}}/.cache/opencode/packages/@plannotator {{.HOME}}/.cache/opencode/npm/@plannotator {{.HOME}}/.bun/install/cache/@plannotator /tmp/jiti 2>/dev/null || true
       - mkdir -p {{.HOME}}/.plannotator
       # opencode.jsonc reads this to pick the plugin version
-      - printf '%s' '{{trimPrefix "v" .TAG}}' > {{.HOME}}/.plannotator/installed-version
+      - printf '%s' '{{.VERSION}}' > {{.HOME}}/.plannotator/installed-version
       - task: create-symlink-safe
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/plannotator/config.json'
           TARGET: '{{.HOME}}/.plannotator/config.json'
-      - echo "plannotator {{.TAG}} installed - run /reload in OpenCode to load the matching plugin"
 
   raycast:
     desc: Install Raycast preferences
