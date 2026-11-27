@@ -614,19 +614,9 @@ tasks:
           TARGET: '{{.HOME}}/.config/raycast/script-commands'
 
   revdiff:
-    desc: Setup revdiff config and OpenCode integration
-    vars:
-      REPO: umputun/revdiff
-      OPENCODE_DIR: '{{.HOME}}/.config/opencode'
-      TAG:
-        sh: gh release view --repo umputun/revdiff --json tagName -q .tagName 2>/dev/null || true
-      RAW: 'https://raw.githubusercontent.com/{{.REPO}}/{{.TAG}}'
+    desc: Setup revdiff config
     preconditions:
       - command -v revdiff
-      - command -v curl
-      - command -v gh
-      - sh: gh auth status >/dev/null 2>&1
-        msg: Run `gh auth login` first
     cmds:
       - mkdir -p {{.HOME}}/.config/revdiff/themes
       - revdiff --init-themes > /dev/null 2>&1 || true
@@ -639,18 +629,6 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/revdiff/themes/{{.ITEM}}'
           TARGET: '{{.HOME}}/.config/revdiff/themes/{{.ITEM}}'
-      # Upstream's V2 plugin is not used: it has no agent tool and runs its own plan
-      # review, which plannotator handles. config/opencode/plugins/revdiff.ts provides
-      # the tool, using upstream's launcher script and command.
-      # https://github.com/umputun/revdiff/blob/master/plugins/opencode/README.md
-      - mkdir -p {{.OPENCODE_DIR}}/commands {{.OPENCODE_DIR}}/plugins {{.OPENCODE_DIR}}/tools
-      - curl -fsSL -o "{{.OPENCODE_DIR}}/commands/revdiff.md" "{{.RAW}}/plugins/opencode/commands/revdiff.md"
-      - task: create-symlink-safe
-        vars:
-          SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/plugins/revdiff.ts'
-          TARGET: '{{.OPENCODE_DIR}}/plugins/revdiff.ts'
-      - curl -fsSL -o "{{.OPENCODE_DIR}}/tools/launch-revdiff.sh" "{{.RAW}}/.claude-plugin/skills/revdiff/scripts/launch-revdiff.sh"
-      - chmod +x "{{.OPENCODE_DIR}}/tools/launch-revdiff.sh"
 
   rex:
     desc: Setup Rex config and agent integrations
