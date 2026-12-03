@@ -34,8 +34,6 @@ brew "git"
 brew "go-task"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
-# User-friendly cURL replacement (command-line HTTP client)
-brew "httpie"
 # Update of iperf: measures TCP, UDP, and SCTP bandwidth
 brew "iperf3"
 # Git-compatible distributed version control system

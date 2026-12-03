@@ -11,7 +11,7 @@ jactionlint = "latest"
 node = "26"
 "npm:@opencode/browse" = { version = "latest", os = ["macos"] }
 "npm:agent-browser" = { version = "latest", postinstall = "agent-browser install $([ \"$(uname)\" = Linux ] && echo --with-deps)" }
-"npm:cf" = "1.0.0-rc.0"
+"npm:cf" = "1.0.0-rc.7"
 "npm:opensrc" = "latest"
 "npm:skills" = "latest"
 nub = "latest"

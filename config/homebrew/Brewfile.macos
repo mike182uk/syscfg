@@ -8,8 +8,6 @@ cask "1password"
 cask "1password-cli"
 # Speech-to-text system
 cask "aqua-voice"
-# Chromium based browser
-cask "arc"
 # Tool to flash OS images to SD cards & USB drives
 cask "balenaetcher"
 # Menu bar icon organiser
@@ -29,8 +27,6 @@ cask "font-jetbrains-mono"
 cask "ghostty"
 # Web browser
 cask "google-chrome"
-# Testing client for REST, GraphQL, and HTTP APIs
-cask "httpie-desktop"
 # System monitoring app
 cask "istat-menus"
 # Tool to show what is persistently installed on the computer
@@ -67,8 +63,6 @@ cask "telegram"
 cask "todoist-app"
 # License free Wi-Fi, VPN, and Access Application for Organizations
 cask "unifi-identity-endpoint"
-# Native desktop client for WhatsApp
-cask "whatsapp"
 # Multiplayer code editor
 cask "zed"
 mas "1Password for Safari", id: 1569813296

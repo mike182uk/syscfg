@@ -19,12 +19,12 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "2.11.1"
+    "@raycast/api": "2.15.1"
   },
   "devDependencies": {
     "@types/node": "26.6.5",
     "@types/react": "19.3.0",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "scripts": {
     "build": "ray build",
