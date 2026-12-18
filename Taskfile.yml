@@ -511,11 +511,6 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/opencode.jsonc'
           TARGET: '{{.HOME}}/.config/opencode/opencode.jsonc'
-      - mkdir -p {{.HOME}}/.config/opencode/plugins/program-status
-      - task: create-symlink-safe
-        vars:
-          SOURCE: '{{.USER_WORKING_DIR}}/config/opencode/plugins/program-status/tui.ts'
-          TARGET: '{{.HOME}}/.config/opencode/plugins/program-status/tui.ts'
       - 'test -e "{{.HOME}}/.config/opencode/cli.json" || cp "{{.USER_WORKING_DIR}}/config/opencode/cli.json" "{{.HOME}}/.config/opencode/cli.json"'
       - for: { var: THEMES }
         task: create-symlink-safe

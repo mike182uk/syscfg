@@ -16,6 +16,9 @@
     "image_preview": true
   },
   "animations": true,
+  "experimental": {
+    "terminal-results": true
+  },
   "plugins": ["./herdr-opencode"],
   "tabs": {
     "mode": "off"
