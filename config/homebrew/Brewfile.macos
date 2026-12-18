@@ -8,8 +8,6 @@ cask "1password"
 cask "1password-cli"
 # Speech-to-text system
 cask "aqua-voice"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Menu bar icon organiser
 cask "bartender"
 # OpenAI's official ChatGPT desktop app
