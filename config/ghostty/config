@@ -17,5 +17,7 @@ cursor-style = block
 cursor-style-blink = true
 cursor-click-to-move = true
 
+copy-on-select = clipboard
+
 resize-overlay = never
 keybind = shift+enter=text:\n

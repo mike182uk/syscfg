@@ -3,6 +3,7 @@
     "cmd-q": "app.quit",
     "cmd-h": "app.hide",
     "cmd-alt-h": "app.hide_others",
+    "cmd-m": "window.minimize",
     "cmd-t": "tab.new",
     "cmd-w": "tab.close",
     "ctrl-tab": "tab.next",
@@ -63,6 +64,8 @@
   "terminal": {
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
+    "cmd-a": "terminal.select_all",
+    "cmd-f": "terminal.search",
     "ctrl-v": "terminal.paste_image",
     "alt-left": "send:\u001bb",
     "alt-right": "send:\u001bf",

@@ -2,3 +2,6 @@ telemetry = false
 
 [console]
 depth = 6
+
+[install]
+exact = true

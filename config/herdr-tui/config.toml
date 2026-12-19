@@ -93,6 +93,3 @@ enabled = false
 
 [ui.toast.clipboard]
 position = "top-right"
-
-[ui.toast.herdr]
-position = "top-right"

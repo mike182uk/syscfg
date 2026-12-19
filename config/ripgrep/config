@@ -4,7 +4,10 @@
 --hidden
 
 # Don't search inside .git directories
---glob=!.git/
+--glob-not=.git/
 
 # Use smart case (case-insensitive unless the pattern contains uppercase)
 --smart-case
+
+# Make result paths clickable links that open in Zed
+--hyperlink-format=zed
