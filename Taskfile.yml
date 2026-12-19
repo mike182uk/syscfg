@@ -342,13 +342,13 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/fish'
           TARGET: '{{.HOME}}/.config/fish'
-      - '[ -f {{.HOME}}/.config/fish/config.local.fish ] || touch {{.HOME}}/.config/fish/config.local.fish'
       - '{{.USER_WORKING_DIR}}/scripts/set-default-shell.sh'
 
   fish-init:
     desc: Install fisher and plugins
     preconditions:
       - command -v fish
+      - command -v curl
     cmds:
       # Install fisher
       - fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'

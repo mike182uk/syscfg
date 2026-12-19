@@ -2,14 +2,19 @@
 
 # syscfg-env
 #
-# Print the value of KEY from a syscfg env file (.env or .env.local) in the
-# repo root. Prints nothing if the key is missing, exits 1 if the file is.
+# Print KEY=VALUE for each KEY found in a syscfg env file (.env or .env.local)
+# in the repo root. Prints nothing for missing keys, exits 1 if the file is
+# missing.
 #
-# Usage: syscfg-env FILE KEY
+# Usage: syscfg-env FILE KEY...
 
 ROOT=$(dirname "$(dirname "$(dirname "$(readlink -f "$0")")")")
 FILE="$ROOT/$1"
+shift
 
 [ -e "$FILE" ] || exit 1
 
-sed -n "s/^$2=//p" "$FILE" | sed -e "s/^[\"']//" -e "s/[\"']\$//"
+KEYS=$(printf '%s|' "$@")
+KEYS=${KEYS%|}
+
+grep -E "^($KEYS)=" "$FILE" | sed -e "s/=[\"']/=/" -e "s/[\"']\$//"

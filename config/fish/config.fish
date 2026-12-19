@@ -1,3 +1,70 @@
+# Allow scrolling with mouse in less, bat etc.
+
+set --global --export LESS --mouse
+
+# Opt out of telemetry for tools that honour DO_NOT_TRACK
+
+set --global --export DO_NOT_TRACK 1
+
+# Init paths
+
+fish_add_path "$HOME/.local/bin"
+
+# Init homebrew
+
+set --global --export HOMEBREW_NO_ANALYTICS 1
+set --global --export HOMEBREW_NO_INSECURE_REDIRECT 1
+set --global --export HOMEBREW_CASK_OPTS --require-sha
+set --global --export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS 1
+
+for brew_path in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
+    if test -x $brew_path
+        $brew_path shellenv | source
+        break
+    end
+end
+
+# Init editor
+
+if command -v zed >/dev/null
+    set --global --export EDITOR 'zed --classic --wait'
+else if command -v nvim >/dev/null
+    set --global --export EDITOR nvim
+else
+    set --global --export EDITOR vim
+end
+
+# Init fzf
+
+set --global --export FZF_DEFAULT_OPTS_FILE "$HOME/.config/fzf/fzfrc"
+
+# Init ssh
+
+if test -e $HOME/.1password/agent.sock
+    set --global --export SSH_AUTH_SOCK $HOME/.1password/agent.sock
+end
+
+# Init ripgrep
+
+set --global --export RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/config
+
+# Init OrbStack
+
+if test -f ~/.orbstack/shell/init2.fish
+    source ~/.orbstack/shell/init2.fish 2>/dev/null || :
+end
+
+# Load select environment variables from .env.local
+
+for line in (syscfg-env .env.local ATUIN_SYNC_ADDRESS DEV_DIR EXECUTOR_URL SCRATCH_DIR)
+    set --local pair (string split --max 1 = -- $line)
+    test -n "$pair[2]"; and set --global --export $pair[1] $pair[2]
+end
+
+if not status is-interactive
+    return
+end
+
 # Disable fish greeting
 
 function fish_greeting
@@ -76,50 +143,10 @@ set --global fish_color_user white
 bind shift-up beginning-of-line # Shift + Up Arrow - Move to the beginning of the line
 bind shift-down end-of-line # Shift + Down Arrow - Move to the end of the line
 
-# Allow scrolling with mouse in less, bat etc.
-
-set --global --export LESS --mouse
-
-# Opt out of telemetry for tools that honour DO_NOT_TRACK
-
-set --global --export DO_NOT_TRACK 1
-
-# Init paths
-
-fish_add_path "$HOME/.local/bin"
-
-# Init homebrew
-
-set --global --export HOMEBREW_NO_ANALYTICS 1
-set --global --export HOMEBREW_NO_INSECURE_REDIRECT 1
-set --global --export HOMEBREW_CASK_OPTS --require-sha
-set --global --export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS 1
-
-for brew_path in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
-    if test -x $brew_path
-        $brew_path shellenv | source
-        break
-    end
-end
-
-# Init editor
-
-if command -v zed >/dev/null
-    set --global --export EDITOR 'zed --classic --wait'
-else if command -v nvim >/dev/null
-    set --global --export EDITOR nvim
-else
-    set --global --export EDITOR vim
-end
-
-# Init fzf
-
-set --global --export FZF_DEFAULT_OPTS_FILE "$HOME/.config/fzf/fzfrc"
-
 # Init fzf.fish
 
 if functions -q fzf_configure_bindings
-    fzf_configure_bindings --directory=\cf --git_log=\cg --git_status=\cs --history= --processes=\cp --variables=\cv
+    fzf_configure_bindings --directory=ctrl-f --git_log=ctrl-g --git_status=ctrl-s --history= --processes=ctrl-p --variables=ctrl-v
 end
 
 # Init atuin
@@ -134,26 +161,10 @@ if command -v starship >/dev/null
     starship init fish | source
 end
 
-# Init ssh
-
-if test -e $HOME/.1password/agent.sock
-    set --global --export SSH_AUTH_SOCK $HOME/.1password/agent.sock
-end
-
 # Init zoxide
 
 if command -v zoxide >/dev/null
     zoxide init fish | source
-end
-
-# Init ripgrep
-
-set --global --export RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/config
-
-# Init OrbStack
-
-if test -f ~/.orbstack/shell/init2.fish
-    source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 end
 
 # Init abbreviations
@@ -189,14 +200,3 @@ abbr --add sc 'cd $SCRATCH_DIR'
 
 abbr --add hp 'herdr session attach personal'
 abbr --add hw 'herdr session attach work'
-
-# Load select environment variables from .env.local
-
-for key in \
-    ATUIN_SYNC_ADDRESS \
-    DEV_DIR \
-    EXECUTOR_URL \
-    SCRATCH_DIR
-    set --local value (syscfg-env .env.local $key)
-    test -n "$value"; and set --global --export $key $value
-end
