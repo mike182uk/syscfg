@@ -4,7 +4,7 @@ title = Ghostty
 
 command = /opt/homebrew/bin/fish
 shell-integration = fish
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
 
 window-padding-x = 10
 window-padding-y = 8
