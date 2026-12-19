@@ -17,7 +17,7 @@
 	undo = reset HEAD~
 	coa = commit --amend
 	coan = commit --amend --no-edit
-	pushf = push -f
+	pushf = push --force-with-lease --force-if-includes
 [color]
 	ui = auto
 [core]
@@ -36,8 +36,12 @@
 	pager = diff-so-fancy | less --tabs=4 -RFX
 [fetch]
 	prune = true
+[interactive]
+	diffFilter = diff-so-fancy --patch
 [init]
 	defaultBranch = main
+[merge]
+	conflictStyle = zdiff3
 [pull]
 	rebase = true
 [push]
@@ -49,3 +53,6 @@
 [rebase]
 	autoSquash = true
 	autoStash = true
+	updateRefs = true
+[rerere]
+	enabled = true

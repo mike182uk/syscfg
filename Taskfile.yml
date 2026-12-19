@@ -437,11 +437,11 @@ tasks:
         vars:
           SOURCE: '{{.USER_WORKING_DIR}}/config/git/gitconfig.local'
           TARGET: '{{.HOME}}/.gitconfig.local'
-      - git config --global include.path ~/.gitconfig.local
-      - git config --global user.name "{{.GIT_USERNAME}}"
-      - git config --global user.email "{{.GIT_EMAIL}}"
+      - git config set --global include.path ~/.gitconfig.local
+      - git config set --global user.name "{{.GIT_USERNAME}}"
+      - git config set --global user.email "{{.GIT_EMAIL}}"
       # Use SSH for GitHub (the 1Password SSH agent on macOS, ~/.ssh/id_ed25519 on Linux)
-      - git config --global url."ssh://git@github.com/".insteadOf https://github.com/
+      - git config set --global url."ssh://git@github.com/".insteadOf https://github.com/
 
   git-signing:
     desc: Setup Git commit signing with SSH
@@ -457,11 +457,17 @@ tasks:
         msg: '{{.SIGNING_KEY}} not found - run the ssh-key task first'
       - sh: command -v "{{.GPG_SSH_PROGRAM}}"
         msg: '{{.GPG_SSH_PROGRAM}} not found - is 1Password installed?'
+      - sh: test -n "{{.GIT_EMAIL}}"
+        msg: GIT_EMAIL must be set in .env.local
     cmds:
-      - git config --global commit.gpgsign true
-      - git config --global gpg.format ssh
-      - git config --global gpg.ssh.program "{{.GPG_SSH_PROGRAM}}"
-      - git config --global user.signingkey "{{.SIGNING_KEY}}"
+      - git config set --global commit.gpgsign true
+      - git config set --global gpg.format ssh
+      - git config set --global gpg.ssh.program "{{.GPG_SSH_PROGRAM}}"
+      - git config set --global user.signingkey "{{.SIGNING_KEY}}"
+      # Lets `git log --show-signature` verify our own signatures
+      - mkdir -p {{.HOME}}/.ssh
+      - printf '%s %s\n' "{{.GIT_EMAIL}}" "{{if eq OS "darwin"}}{{.SIGNING_KEY}}{{else}}$(cat "{{.SIGNING_KEY}}"){{end}}" > {{.HOME}}/.ssh/allowed_signers
+      - git config set --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 
   go:
     desc: Setup Go env
