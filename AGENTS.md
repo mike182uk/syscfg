@@ -60,6 +60,7 @@
   - File read rules (`.env`): `opencode.jsonc`, Claude Code `settings.json`
   - Access to directories outside the project: `external_directory` in `opencode.jsonc`, `additionalDirectories` in Claude Code `settings.json` plus `config/fish/functions/claude.fish`
   - MCP servers: `opencode.jsonc`, the `claude` task in `Taskfile.yml`
+  - Built-in web search (off in both - web lookups go through Executor tools): `websearch` in `opencode.jsonc`, a `WebSearch` deny in Claude Code `settings.json`
 - Effort / reasoning level is left at each model's default. Do not set it
 - Claude Code config can't read env vars (`~/` works). Paths built from `DEV_DIR` / `SCRATCH_DIR` go in the fish wrapper
 - OpenCode permission rules are last-match-wins: broad rules first, narrow rules last

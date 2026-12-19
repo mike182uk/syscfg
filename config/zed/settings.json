@@ -23,7 +23,7 @@
   "agent_servers": {
     "opencode": {
       "default_config_options": {
-        "model": "anthropic/claude-opus-5-5"
+        "model": "claude-agent/opus"
       },
       "type": "custom",
       "command": "opencode",
@@ -37,7 +37,7 @@
     },
     "claude-acp": {
       "default_config_options": {
-        "model": "opus[1m]"
+        "model": "opus"
       },
       "type": "registry"
     }
