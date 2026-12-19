@@ -28,7 +28,7 @@ Prefer these tools over a plain web search, and fall back to web search if they 
 
 - `context7` - library and framework documentation
 - `deepwiki` - how a specific GitHub repo works
-- grep.app (the `grep` MCP) - real-world code examples from GitHub
+- `grep.app` - real-world code examples from GitHub
 - `exa` - current events and non-code research
 
 # Writing
@@ -47,7 +47,6 @@ Prefer these tools over a plain web search, and fall back to web search if they 
 - Use `ax` for fetching web pages and HTML extraction instead of the `webfetch` tool, `curl`, or throwaway Python / Node parsing scripts
   - `curl` is fine for APIs, raw files, downloads and status checks
   - Load the `ax` skill before use. If its guidance is insufficient, run `ax agent-context` for the full manual
-  - Use another approach only when `ax` cannot handle the task, not merely because an extraction attempt failed
 - Use `wt` instead of `git worktree` commands to create or remove worktrees. This also applies when a skill or instruction names a `git worktree` command - run the `wt` equivalent. Only use `git worktree` if `wt` is unavailable or cannot get the desired result
 - For repos already checked out under `$DEV_DIR/repos`, use the local checkout (fetch first if you need the latest)
 - To read an external repo or package beyond one or two files, or to search its code, use `opensrc`
@@ -59,10 +58,10 @@ Prefer these tools over a plain web search, and fall back to web search if they 
 - Pick the tool by what the task needs:
   - `agent-browser` - for programmatic browsing and scraping in a clean browser with no logins
   - `browse` - for tasks that need my real browser and logins
-    - It can only control tabs it opened. To work in a tab I already have open, ask me to lend it with the browse toolbar button
-  - `chrome-devtools` MCP - only for performance traces, Lighthouse audits and memory debugging. It also needs remote debugging turned on in Chrome
+    - To work in a tab I already have open, ask me to lend it with the browse toolbar button
+  - `chrome-devtools` MCP - only for performance traces, Lighthouse audits and memory debugging
   - `cua-driver` - for desktop apps, not web pages
-- `browse`, `chrome-devtools` and `cua-driver` are disabled by default. If the one you need is not available, ask me to enable it instead of switching to another tool
+- `browse`, `chrome-devtools` and `cua-driver` may be disabled. If the one you need is not available, ask me to enable it instead of switching to another tool
 
 # Code
 
@@ -80,7 +79,6 @@ Prefer these tools over a plain web search, and fall back to web search if they 
   - Why the code is the way it is (e.g. a workaround, an external constraint, a surprising choice)
   - On types, fields and exported functions, something a caller would otherwise have to read the implementation to know (e.g. units, format, when an optional value is set)
   - What a script does and how to run it, as a short header
-- Never add a comment that restates the name, the type or the code
 - Where a project's convention or tooling requires doc comments, follow it
 - Before finishing, check your diff for added comments and remove any that do not qualify
 
@@ -103,7 +101,9 @@ Prefer these tools over a plain web search, and fall back to web search if they 
 # Git & GitHub
 
 - Before committing, show me the full commit message. Before creating a PR, show me the PR title and body. Wait for my approval before running either
-- In public repos, never mention non-public tools, services or organization-specific details (e.g. internal systems, private repos, internal URLs) in anything published, including code, docs, commits, PRs, issues and comments
+- In public repos, in anything published (code, docs, commits, PRs, branch names, issues and comments):
+  - Never mention non-public tools, services, projects or organization-specific details (e.g. internal systems, private repos, internal URLs)
+  - Describe a security fix by what the code now does, not the weakness it closes (e.g. "Validate redirect targets on login", not "Fix open redirect in login"). Give enough detail to review the change. Leave out how to trigger the issue, what an attacker gains, and any proof of concept
   - Check with `gh repo view --json visibility` when unsure
 
 # Scratch
