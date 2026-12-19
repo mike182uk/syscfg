@@ -125,7 +125,7 @@ end
 # Init atuin
 
 if command -v atuin >/dev/null
-    atuin init fish --disable-ai --disable-up-arrow | source
+    atuin init fish | source
 end
 
 # Init starship

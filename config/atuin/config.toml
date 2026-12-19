@@ -3,6 +3,9 @@
 auto_sync = true
 update_check = false
 
+bind_up_arrow = false
+bind_ai_resume = false
+
 invert = true
 show_help = false
 show_tabs = false
