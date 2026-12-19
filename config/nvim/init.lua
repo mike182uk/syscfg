@@ -16,12 +16,13 @@ vim.opt.showmode = false -- the statusline displays the current mode
 vim.opt.cmdheight = 0 -- hide the command line until it is needed
 vim.opt.cursorline = true -- highlight the line under the cursor
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
-  pattern = "*",
-  desc = "Highlight selection on yank",
+vim.opt.colorcolumn = "80" -- show a guide at 80 columns
+
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = vim.api.nvim_create_augroup("highlight_yank_put", { clear = true }),
+  desc = "Highlight text on yank and put",
   callback = function()
-    vim.highlight.on_yank({ timeout = 200, visual = true })
+    vim.hl.hl_op({ timeout = 200 })
   end,
 })
 
@@ -197,16 +198,9 @@ require("lazy").setup({
     end,
   },
   {
-    "lukas-reineke/virt-column.nvim",
-    opts = {
-      char = "▕",
-      highlight = "VirtColumn",
-      virtcolumn = "80",
-    },
-  },
-  {
     "folke/snacks.nvim",
     lazy = false,
+    priority = 1000, -- snacks checkhealth requires it to load early
     opts = {
       bigfile = {},
       explorer = {},
@@ -324,4 +318,6 @@ require("lazy").setup({
       }
     end,
   },
+}, {
+  rocks = { enabled = false }, -- no plugins use luarocks
 })
