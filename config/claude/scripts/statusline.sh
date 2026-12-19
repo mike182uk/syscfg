@@ -121,7 +121,9 @@ IFS=$'\x1f' read -r dir model agent percent tokens_k limit_k rate < <(jq -r '[
 	.workspace.current_dir // "",
 	.model.display_name,
 	.agent.name // "",
-	.context_window.used_percentage // "",
+	# used_percentage is relative to the auto-compact window, so derive one that
+	# shares a base with the tokens/limit shown alongside it
+	(if .context_window.used_percentage == null then "" else (.context_window.total_input_tokens * 100 / .context_window.context_window_size | floor) end),
 	(.context_window.total_input_tokens / 1000 | floor),
 	(.context_window.context_window_size / 1000 | floor),
 	(.rate_limits.five_hour.used_percentage // "" | if . == "" then . else floor end)
