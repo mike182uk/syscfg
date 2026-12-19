@@ -26,7 +26,7 @@ trap 'rm -f "$tmp"' EXIT
 
 # Dump everything except language package managers (managed by mise) to a temp file.
 # Descriptions are included by default now, so --describe is not passed.
-brew bundle dump --no-go --no-cargo --no-npm --force --file "$tmp"
+brew bundle dump --no-go --no-cargo --no-npm --no-uv --force --file "$tmp"
 
 # Start both output files fresh.
 : >"$BREWFILE"
