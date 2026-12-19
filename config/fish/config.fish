@@ -97,12 +97,14 @@ end
 # To see all colors set: set -n | grep color
 
 set --global fish_color_autosuggestion brblack
+set --global fish_color_builtin magenta
 set --global fish_color_cancel 'red --reverse'
 set --global fish_color_command blue
 set --global fish_color_comment brblack
 set --global fish_color_end white
 set --global fish_color_error red
 set --global fish_color_escape white
+set --global fish_color_function brblue
 set --global fish_color_history_current magenta
 set --global fish_color_keyword cyan
 set --global fish_color_normal white
@@ -172,16 +174,16 @@ end
 abbr --add cat bat
 abbr --add ls eza
 if command -v trash >/dev/null
-    abbr --add rm trash
+    abbr --add --description='Move to trash instead of deleting' rm trash
 end
 
-abbr --add brwe brew
+abbr --add --description='Fix brew typo' brwe brew
 abbr --add b brew
 abbr --add d docker
 abbr --add dc docker-compose
 abbr --add e "$EDITOR"
 abbr --add g git
-abbr --add l 'eza -lga --git --group-directories-first'
+abbr --add --description='Long listing with git status' l 'eza -lga --git --group-directories-first'
 abbr --add oc opencode
 abbr --add rd revdiff
 abbr --add ts tailscale
@@ -189,14 +191,11 @@ abbr --add v nvim
 abbr --add vi nvim
 abbr --add vim nvim
 
-abbr --add .. 'cd ..'
-abbr --add ... 'cd ../..'
-abbr --add .... 'cd ../../..'
-abbr --add ..... 'cd ../../../..'
-abbr --add h 'cd ~'
-abbr --add dl 'cd ~/Downloads'
-abbr --add dev 'cd $DEV_DIR'
-abbr --add sc 'cd $SCRATCH_DIR'
+abbr --add --description='Go up one directory per extra dot' dotdot --regex '^\.\.+$' --function multicd
+abbr --add --description='Go to home directory' h 'cd ~'
+abbr --add --description='Go to Downloads' dl 'cd ~/Downloads'
+abbr --add --description='Go to DEV_DIR' dev 'cd $DEV_DIR'
+abbr --add --description='Go to SCRATCH_DIR' sc 'cd $SCRATCH_DIR'
 
-abbr --add hp 'herdr session attach personal'
-abbr --add hw 'herdr session attach work'
+abbr --add --description='Attach to personal herdr session' hp 'herdr session attach personal'
+abbr --add --description='Attach to work herdr session' hw 'herdr session attach work'
