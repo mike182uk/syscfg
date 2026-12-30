@@ -1,3 +1,4 @@
+tap "ampcode/tap"
 tap "anomalyco/tap"
 tap "mike182uk/tap", trusted: true
 tap "umputun/apps", trusted: true
@@ -22,6 +23,8 @@ brew "exiftool"
 brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
 # User-friendly command-line shell for UNIX-like operating systems
 brew "fish"
 # Command-line fuzzy finder written in Go
@@ -66,10 +69,14 @@ brew "tree"
 brew "tree-sitter-cli"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
+# Build server protocol implementation for integrating Xcode with sourcekit-lsp
+brew "xcode-build-server"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# CLI for Amp, the frontier coding agent
+brew "ampcode/tap/ampcode", trusted: true
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
 # Public URLs for local services, end-to-end encrypted

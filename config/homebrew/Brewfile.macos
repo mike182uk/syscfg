@@ -20,6 +20,7 @@ cask "cleanshot"
 cask "codex"
 # Background desktop automation driver for AI agents
 cask "cuadriver"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
